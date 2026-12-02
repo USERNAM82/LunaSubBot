@@ -1,0 +1,166 @@
+/* LUXE v2 — هوية واجهة التنصيب: تخطيط وخطوط وأزرار جديدة. آخر ملف يُحمَّل؛ لا يغيّر الأنميشنات */
+:root:root{
+  --h:246;--bg:#05071a;
+  --lx-ink:#f1f2ff;--lx-mut:#a3abd9;--lx-dim:#6f78ab;
+  --lx-line:rgba(165,176,255,.14);--lx-line2:rgba(190,175,255,.3);
+  --lx-glass:rgba(11,14,40,.5);
+  --lx-a:#8fa0ff;--lx-b:#c39bff;--lx-c:#ffc3e6;--lx-pearl:#eef0ff;
+  --lx-grad:linear-gradient(120deg,#9aa9ff 0%,#c39bff 58%,#ffc3e6 100%);
+  --gold:#d9ddff;--gold1:#f4f5ff;--gold2:#b9c2ff;--gold3:#c39bff;
+  --foil:linear-gradient(120deg,#f4f5ff,#b9c2ff 40%,#c39bff 72%,#ffc3e6);
+  --ink:var(--lx-ink);--mut:var(--lx-mut);--line:var(--lx-line);
+  --f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif;
+}
+/* ===== الخط ===== */
+:root:root body,:root:root input,:root:root select,:root:root textarea,:root:root button{font-family:var(--f-b)}
+:root:root .h2,:root:root h3,:root:root .hero .brand,:root:root .btn,:root:root .x-it,:root:root .stat .v,:root:root .pc,:root:root .lp-open,:root:root .lp-b{font-family:var(--f-d)}
+:root:root body{line-height:1.75;font-size:16px}
+/* ===== الخلفية: القمر والفتاة ===== */
+html{background:#05071a}
+body{background:transparent!important}
+html::before{content:"";position:fixed;inset:0;z-index:-5;pointer-events:none;background:url(../img/bg.webp) center top/cover no-repeat;opacity:.55;
+  -webkit-mask:linear-gradient(#000 0%,#000 48%,transparent 94%);mask:linear-gradient(#000 0%,#000 48%,transparent 94%)}
+html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background:radial-gradient(85% 55% at 50% 0%,transparent 28%,rgba(5,7,26,.55) 100%),linear-gradient(180deg,rgba(5,7,26,.3),rgba(5,7,26,.8) 72%,#05071a)}
+body:before,.p3-bg{opacity:.5!important;mix-blend-mode:screen}
+html[data-mode=light]::before,html[data-mode=light]::after{display:none}
+/* ===== الهيكل: عمودان على الشاشة العريضة ===== */
+:root:root .wrap{width:min(1160px,calc(100% - 32px));display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px;align-items:start;padding-top:18px}
+:root:root .wrap>*{grid-column:1/-1}
+:root:root .grid{display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px;align-items:start}
+@media(min-width:980px){
+  :root:root .grid{grid-template-columns:minmax(0,1fr) minmax(420px,480px)}
+  :root:root .hero{grid-column:1;grid-row:1;align-self:center;padding:0 0 24px}
+  :root:root .pair{grid-column:2;grid-row:1/span 2;position:sticky;top:24px}
+  :root:root .infoc{grid-column:1;grid-row:2;align-self:start}
+}
+/* ===== الشريط العلوي ===== */
+:root:root .top{margin-bottom:0;gap:12px}
+:root:root .pill{background:transparent;border:0;padding:0;font-size:13px;color:var(--lx-mut);gap:10px}
+:root:root .snd,:root:root .tools .snd{width:42px;height:42px;border-radius:14px;background:rgba(14,18,52,.55);border:1px solid var(--lx-line);color:#cfd5ff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root:root .lang{border-radius:14px;border:1px solid var(--lx-line);background:rgba(14,18,52,.55);padding:3px}
+:root:root .lang button{border-radius:11px;font-family:var(--f-d);font-size:12px;font-weight:500;color:var(--lx-mut)}
+:root:root .lang button.on{background:var(--lx-pearl);color:#0b0e2e}
+:root:root .lp-open{height:42px;border-radius:14px;padding:0 18px;font-size:14px;font-weight:600;background:var(--lx-pearl);color:#0b0e2e;border:0;box-shadow:0 10px 26px -12px rgba(190,175,255,.9);animation:none}
+/* ===== الهيرو: نص منطلق من البداية ===== */
+:root:root .hero{text-align:start;padding:46px 0 28px}
+:root:root .hero:before{inset:auto;inset-inline-start:-8%;top:40%;width:min(560px,100%);height:340px;background:radial-gradient(closest-side,rgba(143,160,255,.22),transparent 72%)}
+:root:root .hero .logo{width:64px;height:64px;margin:0 0 22px;-webkit-mask:none;mask:none;border-radius:20px;border:1px solid var(--lx-line2);box-shadow:0 0 0 6px rgba(143,160,255,.08),0 16px 40px -14px rgba(143,160,255,.7);filter:none}
+:root:root .hero .eyebrow{padding:0;margin:0 0 6px;font-family:var(--f-d);font-size:13px;font-weight:400;letter-spacing:.04em;color:var(--lx-a);text-transform:none;direction:rtl}
+:root:root .hero .eyebrow:before,:root:root .hero .eyebrow:after{display:none}
+:root:root .hero .brand{font-weight:300;font-size:clamp(52px,9vw,104px);line-height:1;letter-spacing:.04em;text-align:start;
+  background:linear-gradient(100deg,#fff 0%,#e1e5ff 45%,#c39bff 82%,#ffc3e6 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 12px 40px rgba(143,160,255,.3))}
+:root:root .hero .tag{margin:20px 0 0;max-width:19em;font-size:clamp(18px,2.4vw,23px);font-weight:400;line-height:1.7;color:#d3d8fb}
+:root:root .hero .rule{margin:28px 0 0;width:72px;height:2px;background:var(--lx-grad);opacity:1;transform-origin:right}
+/* ===== بطاقة التنصيب ===== */
+:root:root .card{background:var(--lx-glass);border:1px solid var(--lx-line);border-radius:28px;-webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 90px -44px #000}
+:root:root .card:before{display:none}
+:root:root .pair{padding:30px 28px 28px;border-color:var(--lx-line2);background:linear-gradient(170deg,rgba(26,32,92,.62),rgba(8,10,34,.78))}
+:root:root .h2{font-size:26px;font-weight:600;letter-spacing:-.01em;text-align:start;background:none;color:var(--lx-ink);-webkit-text-fill-color:currentColor}
+:root:root .sub{text-align:start;font-size:15px;color:var(--lx-mut);margin-top:4px}
+:root:root .cap{text-align:start;font-size:13.5px;color:var(--lx-a);min-height:22px}
+/* المراحل: شريط تقدّم بثلاثة مقاطع */
+:root:root .stepper{display:flex;gap:8px;margin:22px 0 10px;padding:0}
+:root:root .sp{flex:1;position:relative;padding-top:12px;text-align:start;font-family:var(--f-d);font-size:13px;font-weight:500;color:var(--lx-dim);display:block}
+:root:root .sp:before{content:"";position:absolute;top:0;inset-inline:0;height:3px;width:auto;border-radius:3px;background:rgba(165,176,255,.18);transition:background .5s;transform:none;animation:none}
+:root:root .sp:after{display:none!important}
+:root:root .sp.act:before,:root:root .sp.done:before{background:var(--lx-grad)}
+:root:root .sp.act,:root:root .sp.done{color:var(--lx-ink)}
+:root:root .sp b,:root:root .sp.act b,:root:root .sp.done b{all:unset;display:inline;margin-inline-end:6px;font-size:11px;font-weight:600;color:var(--lx-a);opacity:.9}
+/* الحقول: صندوق واحد للرمز والرقم */
+:root:root .lbl{display:block;margin:14px 0 8px;font-family:var(--f-d);font-size:13px;font-weight:500;color:var(--lx-mut);text-align:start}
+:root:root .row{gap:0;border:1px solid var(--lx-line2);border-radius:20px;background:rgba(5,7,28,.7);overflow:hidden;transition:border-color .25s,box-shadow .3s}
+:root:root .row:focus-within{border-color:#aab6ff;box-shadow:0 0 0 5px rgba(143,160,255,.14),0 18px 40px -22px rgba(143,160,255,.8)}
+:root:root .row .fld{height:62px;border:0;border-radius:0;background:transparent;box-shadow:none}
+:root:root #ccBox{border-inline-end:1px solid var(--lx-line)}
+:root:root .fld:focus-within{box-shadow:none;background:transparent}
+:root:root .fld input{font-family:var(--f-d);font-size:21px;font-weight:400;letter-spacing:.06em;color:var(--lx-ink)}
+:root:root .fld i{font-style:normal;color:var(--lx-a);font-weight:500}
+:root:root .fld input::placeholder{color:rgba(163,171,217,.3)}
+:root:root .row .fld.ok i{color:#7be3b6}
+:root:root .row .fld.bad{background:rgba(255,107,139,.08)}
+/* مفتاح الخاص */
+:root:root .priv{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+:root:root .priv-t{font-size:14px;color:var(--lx-mut)}
+:root:root .seg{display:inline-flex;padding:4px;border-radius:15px;background:rgba(5,7,28,.7);border:1px solid var(--lx-line)}
+:root:root .seg button{height:36px;min-width:72px;padding:0 16px;border:0;border-radius:11px;background:transparent;color:var(--lx-mut);font-family:var(--f-d);font-size:13px;font-weight:500;cursor:pointer;transition:background .25s,color .25s}
+:root:root .seg button.on{background:var(--lx-pearl);color:#0b0e2e}
+#privSel{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+:root:root .info,:root:root .hint,:root:root .prev{font-size:13px;color:var(--lx-dim);text-align:start}
+:root:root .info{margin-top:12px;color:var(--lx-mut)}
+:root:root .x-pick{border:0;background:none;padding:0;font-family:var(--f-d);font-size:12.5px;color:var(--lx-a);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(143,160,255,.4)}
+/* ===== الأزرار ===== */
+:root:root .btn{font-family:var(--f-d);font-weight:500;border-radius:16px;border:1px solid var(--lx-line2);background:rgba(20,26,76,.4);color:var(--lx-ink)}
+:root:root .btn.main{width:100%;height:62px;margin-top:20px;border:0;border-radius:20px;font-size:18px;font-weight:600;letter-spacing:0;color:#0b0e2e;
+  background:linear-gradient(180deg,#fbfbff,#dfe3ff);box-shadow:0 22px 44px -20px rgba(160,172,255,.95),inset 0 -3px 0 rgba(143,160,255,.25)}
+@media(hover:hover){:root:root .btn.main:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 28px 56px -20px rgba(195,155,255,1),inset 0 -3px 0 rgba(195,155,255,.35)}}
+:root:root .btn.main:active:not(:disabled){transform:translateY(1px) scale(.99)}
+:root:root .btn.main:disabled{opacity:.55}
+/* ===== معلومات الربط: قائمة هادئة بلا بطاقة ===== */
+:root:root .infoc{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 0 0;text-align:start}
+:root:root .infoc .st{font-family:var(--f-d);font-size:13px;font-weight:500;color:var(--lx-a);text-align:start;margin-bottom:12px}
+:root:root .infoc .chip{display:inline-flex;margin:0 0 8px;margin-inline-end:8px;padding:7px 14px;border-radius:12px;border:1px solid var(--lx-line);background:rgba(14,18,52,.5);font-size:13px;color:#cfd5ff}
+:root:root .infoc h4{font-family:var(--f-d);font-size:20px;font-weight:600;color:var(--lx-ink);text-align:start;margin:18px 0 10px}
+:root:root .infoc ol{color:#c4caf0;padding-inline-start:22px}
+:root:root .infoc li::marker{color:var(--lx-a);font-family:var(--f-d)}
+/* ===== الإحصاءات: شريط رفيع ===== */
+:root:root .stats{margin-top:34px;gap:0;border-block:1px solid var(--lx-line)}
+:root:root .stat.card{background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:22px 8px;text-align:start}
+:root:root .stat.card+.stat.card{border-inline-start:1px solid var(--lx-line);padding-inline-start:22px}
+:root:root .stat .v{font-weight:300;font-size:clamp(26px,4vw,40px);line-height:1.1;background:none;color:var(--lx-ink);-webkit-text-fill-color:currentColor}
+:root:root .stat .l{font-size:13px;color:var(--lx-mut);margin-top:6px}
+/* ===== الأقسام السفلية ===== */
+:root:root .sec{margin-top:26px;padding:30px 26px}
+:root:root .sec h3{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.01em;text-align:start;color:var(--lx-ink);background:none;-webkit-text-fill-color:currentColor;margin-bottom:22px}
+:root:root .steps .s,:root:root .feats .f,:root:root .dk,:root:root .faq details{border-radius:20px;background:rgba(14,18,52,.45);border:1px solid var(--lx-line)}
+:root:root .steps .s h4,:root:root .feats .f h4{font-family:var(--f-d);font-weight:600;font-size:17px;color:var(--lx-ink)}
+:root:root .steps .s p,:root:root .feats .f p{color:var(--lx-mut);font-size:14.5px}
+:root:root .about p,:root:root .foot{color:var(--lx-mut)}
+/* ===== الشريط السفلي ===== */
+:root:root .x-dock{border-radius:24px;background:rgba(9,12,40,.74);border:1px solid var(--lx-line2);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 24px 60px -20px #000}
+:root:root .x-it{font-family:var(--f-d);color:var(--lx-mut);border-radius:18px}
+:root:root .x-it.on{background:var(--lx-pearl);color:#0b0e2e}
+:root:root .x-it.on svg{stroke:#0b0e2e}
+/* ===== نتيجة الكود ===== */
+:root:root .code{border-radius:22px;border:1px solid var(--lx-line2);background:rgba(5,7,28,.72)}
+:root:root .pc{font-weight:500;letter-spacing:.14em}
+:root:root .err{border-radius:16px}
+/* ===== نافذة لوحتي ===== */
+:root:root .lp{background:rgba(3,4,16,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:root:root .lp-sheet{background:linear-gradient(165deg,rgba(20,26,70,.84),rgba(7,9,28,.94));border-color:var(--lx-line2);border-radius:26px;box-shadow:0 40px 90px -30px #000,inset 0 1px 0 rgba(255,255,255,.07)}
+:root:root .lp-b:not(.ghost):not(.danger){background:var(--lx-pearl);color:#0b0e2e;border-color:transparent;border-radius:14px}
+:root:root .lp input[type=text],:root:root .lp input[type=tel],:root:root .lp select,:root:root .lp textarea{background:rgba(6,8,28,.62);border-color:var(--lx-line);border-radius:14px}
+:root:root .lp input:focus,:root:root .lp select:focus,:root:root .lp textarea:focus{border-color:#9aa8ff;box-shadow:0 0 0 4px rgba(127,144,255,.16)}
+::selection{background:rgba(143,160,255,.4)}
+::-webkit-scrollbar-thumb{background:linear-gradient(#7f90ff66,#c39bff55);border-color:#05071a}
+html{scrollbar-color:#7f90ff55 transparent}
+:focus-visible{outline-color:#b9c2ff}
+@media(max-width:640px){
+  html::before{background-position:56% top}
+  :root:root .hero{padding:30px 0 22px}
+  :root:root .hero .logo{width:54px;height:54px;margin-bottom:16px}
+  :root:root .pair{padding:24px 18px 20px;border-radius:26px}
+  :root:root .stats{grid-template-columns:repeat(3,1fr)}
+  :root:root .stat.card+.stat.card{padding-inline-start:12px}
+  :root:root .sec{padding:24px 16px}
+}
+@media(prefers-reduced-motion:reduce){:root:root .btn.main:hover{transform:none}}
+/* ===== تنظيف وضبط ===== */
+:root:root .card:after{display:none}
+:root:root .recent:empty,:root:root .prev:empty,:root:root .res:empty{display:none}
+:root:root .recent{justify-content:flex-start;margin-top:10px}
+:root:root .hero .tag{max-width:21em;text-wrap:balance}
+:root:root .pair .btn.main{display:block;margin-inline:0;max-width:none;min-width:0;width:100%}
+@media(min-width:980px){:root:root .pair{top:84px}}
+:root:root .x-cue{border-radius:16px;background:rgba(9,12,40,.8);border:1px solid var(--lx-line2);font-family:var(--f-d);font-weight:500;color:var(--lx-ink);box-shadow:0 14px 34px -14px #000}
+:root:root .x-cl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px}
+:root:root .x-cl .info{margin-top:0}
+:root:root .paste,:root:root #paste,:root:root .pp{margin-inline:0}
+/* زر التنصيب العائم + أرقام الخطوات + خطوات الشرح */
+:root:root .x-fab{background:var(--lx-pearl);color:#0b0e2e;border:0;border-radius:16px;font-family:var(--f-d);font-weight:600;box-shadow:0 18px 40px -16px rgba(160,172,255,.9)}
+:root:root .x-fab svg{stroke:#0b0e2e}
+:root:root .steps .s .n,:root:root .dsteps li .n,:root:root .dsteps li b{background:transparent;border:1px solid var(--lx-line2);color:var(--lx-a);box-shadow:none;font-family:var(--f-d)}
+:root:root .dsteps li{border-radius:16px;background:rgba(14,18,52,.45);border:1px solid var(--lx-line)}
+:root:root .dsteps li.on,:root:root .dsteps li.act{border-color:var(--lx-line2);background:rgba(30,38,104,.5)}
+:root:root .dsteps li.on b,:root:root .dsteps li.act b{background:var(--lx-pearl);color:#0b0e2e;border-color:transparent}

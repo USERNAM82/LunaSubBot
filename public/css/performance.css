@@ -1,0 +1,26 @@
+[data-off],
+[data-off] *,
+[data-off] *::before,
+[data-off] *::after {
+  animation-play-state: paused !important;
+}
+html[data-tier=low] .rv {
+  transition-duration: .5s;
+}
+html[data-tier=low] .card,
+html[data-tier=mid] .card {
+  box-shadow: inset 0 1px 0 hsl(var(--h) 90% 86% / .14), 0 18px 40px -26px #000d;
+}
+html[data-tier=low] .phone,
+html[data-tier=low] .dn .vbs {
+  animation: none;
+}
+html[data-tier=low] .dn .vbadge,
+html[data-tier=low] .dn,
+html[data-tier=low] .logo {
+  filter: none;
+}
+html[data-tier=low] .lp-open,
+html[data-tier=mid] .lp-open {
+  animation: none;
+}

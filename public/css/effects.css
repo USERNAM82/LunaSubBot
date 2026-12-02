@@ -1,0 +1,143 @@
+#aur {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-3;
+  pointer-events:none;
+  opacity:.6;
+  mix-blend-mode:screen;
+}
+html[data-mode=light] #aur {
+  display:none;
+}
+html[data-q=eco] #aur {
+  display:none;
+}
+.skel {
+  display:grid;
+  gap:10px;
+  margin-top:6px;
+}
+.skel div {
+  position:relative;
+  height:14px;
+  border-radius:8px;
+  background:#ffffff10;
+  overflow:hidden;
+}
+.skel div:first-child {
+  height:44px;
+  width:70%;
+  margin:0 auto;
+  border-radius:12px;
+}
+.skel div:nth-child(3) {
+  width:55%;
+  margin:0 auto;
+}
+.skel div:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,#ffffff22,transparent);
+  transform:translateX(-100%);
+  animation:sk 1.4s ease-in-out infinite;
+}
+@keyframes sk {
+  to {
+    transform:translateX(100%);
+  }
+}
+html[data-mode=light] .skel div {
+  background:#17253112;
+}
+.x-net.slow {
+  background:#9a6a12;
+}
+.pwa-b {
+  border:1px solid var(--line);
+  border-radius:99px;
+  background:#0c131a;
+  color:var(--gold1);
+  font:700 11px Cairo,sans-serif;
+  padding:8px 12px;
+  cursor:pointer;
+}
+html[data-mode=light] .pwa-b {
+  background:#fff;
+}
+html[data-hc] body {
+  --mut:#d9e4e6;
+  --line:#ffffff66;
+}
+html[data-hc] .sub,
+html[data-hc] .hint,
+html[data-hc] .cap,
+html[data-hc] .tip,
+html[data-hc] .s p,
+html[data-hc] .f p,
+html[data-hc] details p,
+html[data-hc] .infoc ol,
+html[data-hc] .info {
+  color:#fff;
+}
+html[data-hc] .fld,
+html[data-hc] .card,
+html[data-hc] .btn {
+  border-color:#fff9;
+}
+html[data-hc][data-mode=light] body {
+  --mut:#172531;
+  --line:#000a;
+}
+html[data-hc][data-mode=light] .sub,
+html[data-hc][data-mode=light] .hint,
+html[data-hc][data-mode=light] .cap,
+html[data-hc][data-mode=light] .s p,
+html[data-hc][data-mode=light] .f p,
+html[data-hc][data-mode=light] details p,
+html[data-hc][data-mode=light] .infoc ol,
+html[data-hc][data-mode=light] .info {
+  color:#0a131a;
+}
+.wrap {
+  zoom:var(--fz,1);
+}
+@supports(animation-timeline:scroll()) {
+  #prog {
+    animation:progT linear both;
+    animation-timeline:scroll(root);
+  }
+  @keyframes progT {
+    from {
+      transform:scaleX(0);
+    }
+    to {
+      transform:scaleX(1);
+    }
+  }
+  .hero .logo {
+    animation:logoIn 1.6s var(--slow) both,heroFade linear both;
+    animation-timeline:auto,scroll(root);
+    animation-range:normal,0 60vh;
+  }
+  @keyframes heroFade {
+    to {
+      opacity:.15;
+      transform:translateY(-30px) scale(.92);
+    }
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration:.45s;
+}
+@media(prefers-reduced-motion:reduce) {
+  .skel div:after {
+    animation:none;
+  }
+  ::view-transition-group(*) {
+    animation:none;
+  }
+}

@@ -1,0 +1,217 @@
+:root {
+  --gutter: 14px;
+  --wrap-max: 1080px;
+  --vhs: calc(var(--vh, 1vh) * 100);
+}
+html[data-size=xxs] { --gutter: 10px; }
+html[data-size=xs] { --gutter: 12px; }
+html[data-size=sm] { --gutter: 14px; }
+html[data-size=md] { --gutter: 22px; }
+html[data-size=lg] { --gutter: 28px; }
+html[data-size=xl] { --gutter: 32px; --wrap-max: 1120px; }
+html[data-size=xxl] { --gutter: 40px; --wrap-max: 1240px; }
+
+html,
+body {
+  max-width: 100%;
+}
+body {
+  min-height: var(--vhs);
+}
+@supports (height: 100dvh) {
+  body { min-height: 100dvh; }
+}
+
+.wrap {
+  width: min(var(--wrap-max), calc(100% - (var(--gutter) * 2) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+}
+.grid > *,
+.bot > *,
+.stats > *,
+.steps > *,
+.feats > *,
+.demo-grid > * {
+  min-width: 0;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.card p,
+.card li,
+.card h3,
+.card h4,
+.cap,
+.hint,
+.sub {
+  overflow-wrap: anywhere;
+}
+
+.top {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.top > .pill {
+  min-width: 0;
+  max-width: 100%;
+}
+.tools {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 100%;
+}
+.tools > * {
+  flex: 0 0 auto;
+}
+
+html[data-device=phone] .pill {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+html[data-device=phone] .lang button {
+  padding: 8px 9px;
+}
+html[data-size=xxs] .lp-open,
+html[data-size=xs] .lp-open {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+html[data-size=xxs] .tools {
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.x-dock {
+  max-width: calc(100% - 12px);
+  max-width: calc(100vw - 12px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+html[data-size=xxs] .x-dock,
+html[data-size=xs] .x-dock {
+  gap: 0;
+  padding: 5px 4px;
+  width: calc(100vw - 12px);
+}
+html[data-size=xxs] .x-it,
+html[data-size=xs] .x-it {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  font-size: 8.5px;
+}
+html[data-size=xxs] .x-it {
+  font-size: 0;
+  gap: 0;
+}
+
+.stat .v {
+  font-size: clamp(19px, 6.4vw, 32px);
+  overflow-wrap: anywhere;
+}
+html[data-size=xxs] .stats {
+  grid-template-columns: 1fr;
+}
+html[data-size=xxs] .steps,
+html[data-size=xxs] .feats {
+  grid-template-columns: 1fr;
+}
+html[data-size=xxs] .brand {
+  font-size: 44px;
+  letter-spacing: .03em;
+}
+html[data-size=xxs] .pair {
+  padding: 20px 12px;
+}
+html[data-size=xxs] .row {
+  grid-template-columns: 92px 1fr;
+}
+
+html[data-device=tablet][data-orient=portrait] .grid,
+html[data-device=tablet][data-orient=portrait] .bot {
+  grid-template-columns: 1fr;
+}
+html[data-device=tablet][data-orient=portrait] .steps,
+html[data-device=tablet][data-orient=portrait] .feats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html[data-device=tablet][data-orient=portrait] .demo-grid {
+  grid-template-columns: 1fr;
+  gap: 26px;
+}
+html[data-device=tablet] .wrap {
+  padding-bottom: 150px;
+}
+
+html[data-device=phone][data-short=yes] .hero {
+  padding: 18px 6px 16px;
+}
+html[data-device=phone][data-short=yes] .brand {
+  font-size: clamp(40px, 15vh, 76px);
+}
+html[data-device=phone][data-short=yes] .brand:after {
+  display: none;
+}
+html[data-device=phone][data-short=yes] .wrap {
+  padding-bottom: 100px;
+}
+html[data-short=yes] .x-dock {
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+}
+html[data-short=yes] .x-sheet,
+html[data-short=yes] .lp-sheet {
+  max-height: calc(var(--vhs) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.x-sheet,
+.lp-sheet {
+  max-height: calc(var(--vhs) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html[data-input=touch] #cc,
+html[data-input=touch] #phone {
+  font-size: max(16px, 1em);
+}
+html[data-input=touch] .lang button,
+html[data-input=touch] .snd {
+  min-height: 40px;
+}
+html[data-input=touch] .snd {
+  min-width: 40px;
+}
+html[data-input=touch] .card:hover {
+  border-color: inherit;
+}
+
+html[data-device=desktop][data-size=xxl] .hero {
+  padding-top: 72px;
+}
+html[data-device=desktop][data-size=xxl] .phone {
+  transform-origin: center;
+}
+
+@media (max-width: 300px) {
+  .lang button {
+    padding: 7px 6px;
+    font-size: 10px;
+  }
+  .pill {
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .demo-grid {
+    grid-template-columns: 252px 1fr;
+    gap: 22px;
+  }
+}
+@media (min-width: 781px) and (max-width: 1100px) and (orientation: portrait) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

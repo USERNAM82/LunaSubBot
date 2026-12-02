@@ -1,0 +1,11 @@
+{
+  "name": "luna-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LUNA Reverse Relay — يستقبل اتصال Pingless الصادر ويمرّر طلبات Vercel إليه",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
